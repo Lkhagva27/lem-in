@@ -4,39 +4,12 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
-	"sort"
 )
 
-type Room struct {
-	Name string   // Name of room
-	X,Y int		  // Coordinate
-	Links []*Room // Connected rooms
-	IsStart bool
-	IsEnd bool
-	Blocked bool
-}
-
-type Ant struct {
-	ID int
-	Room *Room
-}
-
-type Colony struct {
-	Ants []*Ant
-	Rooms map[string]*Room
-	Start *Room
-	End *Room
-}
-
-type Path struct {
-	Rooms []*Room
-	AntsAssigned int //total number of moving ants on this road
-	Positions []int  //the ant ID on each room (0=empty)
-}
-
-func main(){
+func main() {
 
 	if len(os.Args) < 2 {
 		fmt.Println("Usage: go run . filename.txt")
@@ -110,14 +83,14 @@ func main(){
 	}
 	fmt.Println(string(data))
 
-	MoveAntsMulti(colony,paths)
+	MoveAntsMulti(colony, paths)
 }
 
 func ReadColony(filename string) (*Colony, error) {
 	file, err := os.Open(filename)
 	if err != nil {
 		fmt.Println("Failed to open file:", err)
-		return nil,err
+		return nil, err
 	}
 	defer file.Close()
 
@@ -140,7 +113,7 @@ func ReadColony(filename string) (*Colony, error) {
 			continue
 		}
 
-		if strings.HasPrefix(line, "##start") || strings.HasPrefix(line,"##end") {
+		if strings.HasPrefix(line, "##start") || strings.HasPrefix(line, "##end") {
 			isStart := strings.HasPrefix(line, "##start")
 			if !scanner.Scan() {
 				return nil, fmt.Errorf("expected room after %s", line)
@@ -164,7 +137,7 @@ func ReadColony(filename string) (*Colony, error) {
 			continue
 		}
 
-		if strings.Contains(line,"-") {
+		if strings.Contains(line, "-") {
 			rooms := strings.Split(line, "-")
 			if len(rooms) != 2 {
 				return nil, fmt.Errorf("invalid link format at line %d", lineNum)
@@ -250,21 +223,21 @@ func FindAllPaths(colony *Colony) [][]*Room {
 }
 
 func DistributeAnts(colony *Colony, paths [][]*Room) []*Path {
-	var result []*Path	
+	var result []*Path
 
 	for _, p := range paths {
-		path := &Path {
-			Rooms: p,
+		path := &Path{
+			Rooms:     p,
 			Positions: make([]int, len(p)),
 		}
 		result = append(result, path)
 	}
 
-	for i:= 0; i < len(colony.Ants); i++ {
+	for i := 0; i < len(colony.Ants); i++ {
 		best := result[0]
 		for _, p := range result {
-			if len(p.Rooms) + p.AntsAssigned < len(best.Rooms) + best.AntsAssigned {
-				best = p 
+			if len(p.Rooms)+p.AntsAssigned < len(best.Rooms)+best.AntsAssigned {
+				best = p
 			}
 		}
 		best.AntsAssigned++
