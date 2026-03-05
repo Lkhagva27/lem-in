@@ -86,6 +86,7 @@ func main() {
 	MoveAntsMulti(colony, paths)
 }
 
+// ReadColony takes the start file and stock informations about the colony in the Colony struct
 func ReadColony(filename string) (*Colony, error) {
 	file, err := os.Open(filename)
 	if err != nil {
@@ -175,6 +176,7 @@ func ReadColony(filename string) (*Colony, error) {
 	return colony, nil
 }
 
+// BFS finds the shortest path
 func BFS(start, end *Room) []*Room {
 	queue := [][]*Room{{start}}
 	visited := map[string]bool{start.Name: true}
@@ -200,6 +202,7 @@ func BFS(start, end *Room) []*Room {
 	return nil
 }
 
+// FindAllPaths will "draw" the rooms and corridors of the colony
 func FindAllPaths(colony *Colony) [][]*Room {
 	var paths [][]*Room
 
@@ -222,6 +225,7 @@ func FindAllPaths(colony *Colony) [][]*Room {
 
 }
 
+// DistributeAnts distribute the ants through the different paths to avoid blockages
 func DistributeAnts(colony *Colony, paths [][]*Room) []*Path {
 	var result []*Path
 
@@ -246,6 +250,7 @@ func DistributeAnts(colony *Colony, paths [][]*Room) []*Path {
 	return result
 }
 
+// this function is pretty simple, it moves the ants
 func MoveAntsMulti(colony *Colony, paths []*Path) {
 
 	totalAnts := len(colony.Ants)
