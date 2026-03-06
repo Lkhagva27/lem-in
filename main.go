@@ -27,6 +27,9 @@ func main() {
 	fmt.Println("Start room:", colony.Start.Name)
 	fmt.Println("End room:", colony.End.Name)
 
+	// some parts in this code are commented (just like bellow),
+	// it was part of the tests when this program was still a WIP
+
 	// for name, room := range colony.Rooms {
 	// 	fmt.Println("Room:", name, "Links:", len(room.Links))
 	// }
