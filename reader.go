@@ -1,0 +1,104 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
+// ReadColony takes the start file and stock information about the colony in the Colony struct
+func ReadColony(filename string) (*Colony, error) {
+	file, err := os.Open(filename)
+	if err != nil {
+		fmt.Println("Failed to open file:", err)
+		return nil, err
+	}
+	defer func(file *os.File) {
+		err := file.Close()
+		if err != nil {
+			fmt.Println("Failed to close file:", err)
+		}
+	}(file)
+
+	colony := &Colony{Rooms: make(map[string]*Room)}
+
+	scanner := bufio.NewScanner(file)
+
+	var numAnts int
+	lineNum := 0
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		lineNum++
+
+		if numAnts == 0 {
+			numAnts, err = strconv.Atoi(line)
+			if err != nil {
+				return nil, fmt.Errorf("invalid number of ants at line %d", lineNum)
+			}
+			continue
+		}
+
+		if strings.HasPrefix(line, "##start") || strings.HasPrefix(line, "##end") {
+			isStart := strings.HasPrefix(line, "##start")
+			if !scanner.Scan() {
+				return nil, fmt.Errorf("expected room after %s", line)
+			}
+
+			roomLine := scanner.Text()
+			parts := strings.Fields(roomLine)
+
+			if len(parts) != 3 {
+				return nil, fmt.Errorf("invalid room format at line %d", lineNum)
+			}
+			x, _ := strconv.Atoi(parts[1])
+			y, _ := strconv.Atoi(parts[2])
+			room := &Room{Name: parts[0], X: x, Y: y, IsStart: isStart, IsEnd: !isStart}
+			colony.Rooms[room.Name] = room
+			if isStart {
+				colony.Start = room
+			} else {
+				colony.End = room
+			}
+			continue
+		}
+
+		if strings.Contains(line, "-") {
+			rooms := strings.Split(line, "-")
+			if len(rooms) != 2 {
+				return nil, fmt.Errorf("invalid link format at line %d", lineNum)
+			}
+			r1, ok1 := colony.Rooms[rooms[0]]
+			r2, ok2 := colony.Rooms[rooms[1]]
+			if !ok1 || !ok2 {
+				return nil, fmt.Errorf("link to unknown room at line %d", lineNum)
+			}
+			r1.Links = append(r1.Links, r2)
+			r2.Links = append(r2.Links, r1)
+		} else {
+			// Room
+			parts := strings.Fields(line)
+			if len(parts) != 3 {
+				return nil, fmt.Errorf("invalid room format at line %d", lineNum)
+			}
+			x, _ := strconv.Atoi(parts[1])
+			y, _ := strconv.Atoi(parts[2])
+			room := &Room{Name: parts[0], X: x, Y: y}
+			colony.Rooms[room.Name] = room
+		}
+	}
+
+	// Create ants
+	for i := 1; i <= numAnts; i++ {
+		ant := &Ant{ID: i, Room: colony.Start}
+		colony.Ants = append(colony.Ants, ant)
+	}
+
+	if err := scanner.Err(); err != nil {
+		fmt.Println("error reading file:", err)
+	}
+
+	return colony, nil
+}
