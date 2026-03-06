@@ -9,6 +9,7 @@ import (
 )
 
 // ReadColony takes the start file and stock information about the colony in the Colony struct
+// TODO: comprendre et commenter cette fonction
 func ReadColony(filename string) (*Colony, error) {
 	file, err := os.Open(filename)
 	if err != nil {
