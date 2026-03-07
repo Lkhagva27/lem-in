@@ -32,7 +32,9 @@ func BFS(start, end *Room) []*Room {
 	return nil
 }
 
-// FindAllPaths will "draw" the rooms and corridors of the colony
+// FindAllPaths will "draw" the rooms and corridors of the colony and find all the paths from
+// start to end using BFS. It will also mark the rooms as blocked
+// to avoid finding the same path multiple times.
 func FindAllPaths(colony *Colony) [][]*Room {
 	var paths [][]*Room
 
@@ -55,7 +57,8 @@ func FindAllPaths(colony *Colony) [][]*Room {
 
 }
 
-// DistributeAnts distribute the ants through the different paths to avoid blockages
+// DistributeAnts distribute the ants through the different paths to avoid blockages and minimize the total time to move all ants from start to end.
+// It returns a slice of Path structs, each containing a path and the number of ants assigned to it.
 func DistributeAnts(colony *Colony, paths [][]*Room) []*Path {
 	var result []*Path
 
@@ -80,7 +83,9 @@ func DistributeAnts(colony *Colony, paths [][]*Room) []*Path {
 	return result
 }
 
-// MoveAntsMulti is pretty simple, it moves the ants
+// MoveAntsMulti is pretty simple, it moves the ants through the paths assigned to them by DistributeAnts.
+// It moves the ants in a way that avoids blockages and minimizes the total time to move all ants from start to end.
+// It prints the moves of the ants in the required format.
 func MoveAntsMulti(colony *Colony, paths []*Path) {
 
 	totalAnts := len(colony.Ants)
