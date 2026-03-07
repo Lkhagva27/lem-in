@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// BFS finds the shortest path
+// BFS finds the shortest path between start and end rooms using Breadth-First Search algorithm
 func BFS(start, end *Room) []*Room {
 	queue := [][]*Room{{start}}
 	visited := map[string]bool{start.Name: true}

@@ -5,6 +5,9 @@ import (
 	"os"
 )
 
+// some parts in this code are commented (just like bellow),
+// it was part of the tests when this program was still a WIP
+
 func main() {
 
 	if len(os.Args) < 2 {
@@ -23,9 +26,6 @@ func main() {
 	fmt.Println("Start room:", colony.Start.Name)
 	fmt.Println("End room:", colony.End.Name)
 
-	// some parts in this code are commented (just like bellow),
-	// it was part of the tests when this program was still a WIP
-
 	// for name, room := range colony.Rooms {
 	// 	fmt.Println("Room:", name, "Links:", len(room.Links))
 	// }
@@ -33,7 +33,7 @@ func main() {
 	// for name, room := range colony.Rooms {
 	// 	fmt.Println("Room:", name)
 	// 	for _, roomL := range room.Links {
-	// 		fmt.Println("Links:", rooml.Name)
+	// 		fmt.Println("Links:", roomL.Name)
 	// 	}
 	// }
 
