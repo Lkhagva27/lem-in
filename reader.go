@@ -47,9 +47,9 @@ func ReadColony(filename string) (*Colony, error) {
 
 		// Building the rooms
 		if strings.HasPrefix(line, "##start") || strings.HasPrefix(line, "##end") {
-			// Checking if it's start room
+
 			isStart := strings.HasPrefix(line, "##start")
-			// We check if there is a room line after the start/end line (to understand how, check documentation of the func Scan from bufio.Reader)
+
 			if !scanner.Scan() {
 				return nil, fmt.Errorf("expected room after %s", line)
 			}
@@ -57,15 +57,16 @@ func ReadColony(filename string) (*Colony, error) {
 			roomLine := scanner.Text()
 			parts := strings.Fields(roomLine)
 
-			// Here we are building the room and adding it to the colony
-			if len(parts) != 3 { // We want exactly 3 parts: name, x, y
+			// Here, we are building the room and adding it to the colony
+			if len(parts) != 3 {
 				return nil, fmt.Errorf("invalid room format at line %d", lineNum)
 			}
 			x, _ := strconv.Atoi(parts[1])
-			y, _ := strconv.Atoi(parts[2])                                               // We can ignore errors here since we assume the input is well-formed
+			y, _ := strconv.Atoi(parts[2]) // We can ignore errors here since we assume the input is well-formed
+
 			room := &Room{Name: parts[0], X: x, Y: y, IsStart: isStart, IsEnd: !isStart} // Building the room with Name, X, Y and whether it's start or end
-			colony.Rooms[room.Name] = room                                               // Adding the room to the colony
-			// We also set the start or end room in the colony struct
+			colony.Rooms[room.Name] = room
+
 			if isStart {
 				colony.Start = room
 			} else {
