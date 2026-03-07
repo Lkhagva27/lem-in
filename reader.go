@@ -9,7 +9,6 @@ import (
 )
 
 // ReadColony takes the start file and stock information about the colony in the Colony struct
-// TODO: comprendre et commenter cette fonction
 func ReadColony(filename string) (*Colony, error) {
 	file, err := os.Open(filename)
 	if err != nil {
@@ -34,6 +33,7 @@ func ReadColony(filename string) (*Colony, error) {
 		line := scanner.Text()
 		lineNum++
 
+		// Initialize ants count
 		if numAnts == 0 {
 			numAnts, err = strconv.Atoi(line)
 			if err != nil {
@@ -42,8 +42,11 @@ func ReadColony(filename string) (*Colony, error) {
 			continue
 		}
 
+		// Builds the rooms and links
 		if strings.HasPrefix(line, "##start") || strings.HasPrefix(line, "##end") {
+			// Checking if it's start room
 			isStart := strings.HasPrefix(line, "##start")
+
 			if !scanner.Scan() {
 				return nil, fmt.Errorf("expected room after %s", line)
 			}
