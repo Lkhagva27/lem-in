@@ -13,7 +13,7 @@ import (
 // It returns a pointer to the Colony struct that contains all the information about the colony
 // (rooms, ants, start and end room).
 func ReadColony(filename string) (*Colony, error) {
-	file, err := os.Open("/files/" + filename)
+	file, err := os.Open(filename)
 	if err != nil {
 		fmt.Println("Failed to open file:", err)
 		return nil, err
