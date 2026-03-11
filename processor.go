@@ -35,9 +35,9 @@ func FindAllPaths(colony *Colony) [][]*Room {
 	visited[colony.Start.Name] = true
 	dfs(colony.Start,[]*Room{colony.Start})
 
-	sort.Slice(paths,func(i,j int)bool{
-		return len(paths[i]) < len(paths[j])
-	})
+	// sort.Slice(paths,func(i,j int)bool{
+	// 	return len(paths[i]) < len(paths[j])
+	// })
 
 	return paths
 }
@@ -125,6 +125,10 @@ func FindBestCombination(paths [][]*Room, ants int) [][]*Room {
 	}
 
 	dfs(0,[][]*Room{})
+
+	sort.Slice(best,func(i,j int)bool{
+		return len(best[i]) < len(best[j])
+	})
 
 	return best
 }

@@ -43,16 +43,16 @@ func main() {
 		return
 	}
 
-	// for i, path := range pathsRaw {
-	// 	fmt.Printf("Path %d (length=%d): ", i+1, len(path))
-	// 	for j, room := range path {
-	// 		if j > 0 {
-	// 			fmt.Print(" -> ")
-	// 		}
-	// 		fmt.Print(room.Name)
-	// 	}
-	// 	fmt.Println()
-	// }
+	for i, path := range pathsRaw {
+		fmt.Printf("Path %d (length=%d): ", i+1, len(path))
+		for j, room := range path {
+			if j > 0 {
+				fmt.Print(" -> ")
+			}
+			fmt.Print(room.Name)
+		}
+		fmt.Println()
+	}
 
 	best := FindBestCombination(pathsRaw, len(colony.Ants))
 
