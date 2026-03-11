@@ -6,7 +6,6 @@ type Room struct {
 	Links   []*Room // Connected rooms
 	IsStart bool
 	IsEnd   bool
-	Blocked bool
 }
 
 type Ant struct {

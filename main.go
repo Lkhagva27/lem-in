@@ -54,7 +54,20 @@ func main() {
 	// 	fmt.Println()
 	// }
 
-	paths := DistributeAnts(colony, pathsRaw)
+	best := FindBestCombination(pathsRaw, len(colony.Ants))
+
+	// for i, path := range best {
+	// 	fmt.Printf("Path %d (length=%d): ", i+1, len(path))
+	// 	for j, room := range path {
+	// 		if j > 0 {
+	// 			fmt.Print(" -> ")
+	// 		}
+	// 		fmt.Print(room.Name)
+	// 	}
+	// 	fmt.Println()
+	// }
+
+	paths := DistributeAntsOptimized(best, len(colony.Ants))
 
 	// fmt.Println("---- DISTRIBUTION RESULT ----")
 	// for i, p := range paths {
